@@ -1,9 +1,9 @@
 span.gridCell {
-  height: 30px;
-  width: 30px;
+  height: 35px;
+  width: 35px;
   box-sizing: border-box;
   background: #E6AA6E;
-  border: 1px solid #8E99E8;
+  border: 2.5px solid #8E99E8;
   border-radius: 5px;
   display: inline-flex;
   flex-direction:column;
@@ -14,6 +14,6 @@ span.gridCell {
 }
 
 div.grid {
-  height: 1080px;
-  width: 1410px;
+  height: 1090px;
+  width: 1420px;
 }
