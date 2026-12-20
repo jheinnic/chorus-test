@@ -1,14 +1,13 @@
 import {
   ChangeDetectionStrategy, ChangeDetectorRef, Component, Inject, OnDestroy, OnInit, ViewEncapsulation
 } from '@angular/core';
-import {Store} from '@ngrx/store';
-
 import {ActivatedRoute, ParamMap} from '@angular/router';
+import {Store} from '@ngrx/store';
 import {Subscription} from 'rxjs';
-import {TranscriptRecord} from '../store/models/transcript.model';
+
+import {fromWorkbench, SetViewTranscriptTargetVideoId, TranscriptRecord} from '../store';
 import {VideoWorkbenchService} from '../services/video-workbench.service';
 import {videoWorkbenchService} from '../chorus-page-di.tokens';
-import {fromWorkbench, SetViewTranscriptTargetVideoId} from '../store';
 
 @Component({
   selector: 'cai-chorus-page',
@@ -29,8 +28,8 @@ export class PageContainerComponent implements OnInit, OnDestroy
     private readonly route: ActivatedRoute,
     private readonly changeDetector: ChangeDetectorRef,
     private readonly store: Store<fromWorkbench.State>,
-    @Inject(videoWorkbenchService) private readonly videoWorkbenchService: VideoWorkbenchService
-  ) { }
+    @Inject(videoWorkbenchService) private readonly videoWorkbenchService: VideoWorkbenchService)
+  { }
 
   ngOnInit()
   {
@@ -38,24 +37,25 @@ export class PageContainerComponent implements OnInit, OnDestroy
     // service when it retrieves a new one on change-of-video Id.
     this.transcriptChanges = this.route.queryParamMap.subscribe(
       (params: ParamMap) => {
-          const newVideoId = params.get('id');
-          if (newVideoId !== this.videoId) {
-            this.videoId = newVideoId;
-            console.log(`I see ${this.videoId} after initializing.`)
+        const newVideoId = params.get('id');
+        if (newVideoId !== this.videoId) {
+          this.videoId = newVideoId;
+          console.log(`I see ${this.videoId} after initializing.`);
 
-            if (!! this.videoId) {
-              this.store.dispatch(
-                new SetViewTranscriptTargetVideoId({id: this.videoId})
-              );
-            }
-
-            this.changeDetector.markForCheck();
+          if (!! this.videoId) {
+            this.store.dispatch(
+              new SetViewTranscriptTargetVideoId({id: this.videoId})
+            );
           }
+
+          this.changeDetector.markForCheck();
         }
-      );
+      }
+    );
   }
 
-  ngOnDestroy() {
+  ngOnDestroy()
+  {
     this.transcriptChanges.unsubscribe();
   }
 }
