@@ -1,41 +1,41 @@
+import {CommonModule} from '@angular/common';
 import {NgModule} from '@angular/core';
 import {StoreModule} from '@ngrx/store';
 import {EffectsModule} from '@ngrx/effects';
 
 import {SharedModule} from '../../shared/shared.module';
 
-import {IChorusVideoApiClient} from './services/chorus-video-api-client.interface';
-import {videoCatalogApiClient, videoCatalogService} from './chorus-page-di.tokens';
-import {PageContainerComponent} from './page-container/page-container.component';
+import {chorusVideoApiClient, videoWorkbenchService} from './chorus-page-di.tokens';
+import {fromVideoItem, fromVideoMeta, fromTranscript, fromWorkbench} from './store';
 import {VideoWorkbenchService} from './services/video-workbench.service';
-import {ChorusPageRoutingModule} from './chorus-page-routing.module';
-import * as fromVideoCatalog from './store/reducers/workbench.reducer';
-import * as fromTranscript from './store/reducers/transcript.reducer';
-import * as fromVideoMeta from './store/reducers/video-meta.reducer';
-import * as fromVideos from './store/reducers/video-item.reducer';
-import {fromVideoItem, WorkbenchEffects} from './store';
 import {ChorusVideoApiClient} from './services/chorus-video-api-client.service';
+import {TranscriptDialogComponent} from './transcript-dialog/transcript-dialog.component';
+import {PageContainerComponent} from './page-container/page-container.component';
+import {ChorusPageRoutingModule} from './chorus-page-routing.module';
+import {WorkbenchEffects} from './store/effects/workbench.effects';
 
 @NgModule({
-  declarations: [PageContainerComponent],
+  declarations: [PageContainerComponent, TranscriptDialogComponent],
   imports: [
     SharedModule,
+    CommonModule,
     ChorusPageRoutingModule,
-    StoreModule.forFeature(fromVideoMeta.featureKey, fromVideoMeta.reducer),
     StoreModule.forFeature(fromVideoItem.featureKey, fromVideoItem.reducer),
+    StoreModule.forFeature(fromVideoMeta.featureKey, fromVideoMeta.reducer),
     StoreModule.forFeature(fromTranscript.featureKey, fromTranscript.reducer),
-    StoreModule.forFeature(fromVideoCatalog.featureKey, fromVideoCatalog.reducer),
+    StoreModule.forFeature(fromWorkbench.featureKey, fromWorkbench.reducer),
     EffectsModule.forFeature([WorkbenchEffects]),
   ],
   providers: [
     {
-      provide: videoCatalogService,
+      provide: videoWorkbenchService,
       useClass: VideoWorkbenchService
     },
     {
-      provide: videoCatalogApiClient,
+      provide: chorusVideoApiClient,
       useClass: ChorusVideoApiClient
-    }
-  ]
+    },
+  ],
+  entryComponents: [TranscriptDialogComponent]
 })
 export class ChorusPageModule {}
