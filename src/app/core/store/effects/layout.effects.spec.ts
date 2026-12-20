@@ -4,8 +4,8 @@ import { Observable } from 'rxjs';
 
 import { LayoutEffects } from './layout.effects';
 
-describe('LayoutService', () => {
-  const actions$: Observable<any>;
+describe('LayoutEffects', () => {
+  let actions$: Observable<any>;
   let effects: LayoutEffects;
 
   beforeEach(() => {

@@ -1,10 +1,9 @@
+import {ComponentType, Portal} from '@angular/cdk/portal';
 
-import {NavbarTemplateDirective} from '../../../shared/navbar/navbar-template.directive';
-
-type Undefinable<T> = T | undefined;
-
-export namespace LayoutModels {
-  export interface State {
-    navbarTemplateStack: Array<NavbarTemplateDirective>
-  }
+export interface ModalDialog<T>
+{
+  entryComponent: ComponentType<T>;
+  fixedHeight: number;
+  fixedWidth: number;
+  flexDirection: 'column' | 'row'
 }

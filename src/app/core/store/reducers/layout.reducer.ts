@@ -1,52 +1,45 @@
-import {LayoutActions} from '../actions';
-import {LayoutModels} from '../models';
-import {NavbarTemplateDirective} from '../../../shared/navbar/navbar-template.directive';
-import * as assert from 'assert';
+import {LayoutActions, LayoutActionTypes} from '../actions/layout.actions';
+import {ModalDialog} from '../models/layout.models';
+import {createFeatureSelector, createSelector} from '@ngrx/store';
 
-export namespace LayoutSubFeature {
-  export type State = LayoutModels.State;
+export interface State {
+  readonly liveDialog?: ModalDialog<any>
+}
 
-  export const initialState: State = {
-    navbarTemplateStack: [] as Array<NavbarTemplateDirective>
-  };
+export const initialState: State = {
+  liveDialog: undefined
+};
 
-  export function reducer(state: State = initialState, action: LayoutActions.Actions): State {
-    switch (action.type) {
-      case LayoutActions.ActionTypes.PushNavbarTemplate: {
-        assert.ok(action.payload);
-        assert.ok(state.navbarTemplateStack.indexOf(action.payload) < 0)
+export function reducer(state = initialState, action: LayoutActions): State {
+  switch (action.type) {
 
-        return {
-          ...state,
-          navbarTemplateStack: state.navbarTemplateStack.concat(action.payload)
-        };
-      }
+    case LayoutActionTypes.ActivateDialog:
+      return {
+        liveDialog: action.payload
+      };
 
-      case LayoutActions.ActionTypes.PopNavbarTemplate: {
-        assert.ok(action.payload);
-        const terminalIndex = state.navbarTemplateStack.length - 1;
-        assert.ok(state.navbarTemplateStack.indexOf(action.payload) === terminalIndex);
+    case LayoutActionTypes.DeactivateDialog:
+      return {
+        liveDialog: undefined
+      };
 
-        return {
-          ...state,
-          navbarTemplateStack: state.navbarTemplateStack.slice(0, terminalIndex)
-        };
-      }
-
-      default:
-        return state;
+    default:
+    {
+      const foo: never = action;
+      return state;
     }
-  }
-
-  export function getNavbarTemplateStack(state: State): Array<NavbarTemplateDirective> {
-    return state.navbarTemplateStack;
-  }
-
-  export function getActiveNavbarTemplate(state: Array<NavbarTemplateDirective>): NavbarTemplateDirective | undefined {
-    if (state.length > 0) {
-      return state[state.length - 1];
-    }
-
-    return undefined;
   }
 }
+
+export const featureKey = 'core-layout';
+
+export const selectCoreLayoutFeatureState = createFeatureSelector<State>(featureKey);
+
+export const selectLiveDialog =
+  createSelector(selectCoreLayoutFeatureState,
+    (state) => {
+      console.log('Select from', state);
+      if (!! state) {
+        return state.liveDialog;
+      }
+    });

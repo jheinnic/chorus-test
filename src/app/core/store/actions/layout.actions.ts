@@ -1,31 +1,20 @@
-import {Action} from '@ngrx/store';
-import {NavbarTemplateDirective} from '../../../shared/navbar/navbar-template.directive';
+import { Action } from '@ngrx/store';
+import {ModalDialog} from '../models/layout.models';
 
-export namespace LayoutActions {
-  export enum ActionTypes {
-    PushNavbarTemplate = '[Layout] Push Navbar Template',
-    PopNavbarTemplate = '[Layout] Pop Navbar Template'
-  }
-
-  export class PushNavbarTemplate implements Action {
-    readonly type = ActionTypes.PushNavbarTemplate;
-
-    constructor(public readonly payload: NavbarTemplateDirective) {
-      if (!this.payload) {
-        throw new Error('Incoming navbar templates must not be undefined');
-      }
-    }
-  }
-
-  export class PopNavbarTemplate implements Action {
-    readonly type = ActionTypes.PopNavbarTemplate;
-
-    constructor(public readonly payload: NavbarTemplateDirective) {
-      if (!this.payload) {
-        throw new Error('Outgoing navbar templates must not be undefined');
-      }
-    }
-  }
-
-  export type Actions = PushNavbarTemplate | PopNavbarTemplate;
+// Command-style actions here
+export enum LayoutActionTypes {
+  ActivateDialog = '[Layout] Activate Dialog',
+  DeactivateDialog = '[Layout] Deactivate Dialog'
 }
+
+export class ActivateDialog<T> implements Action {
+  readonly type = LayoutActionTypes.ActivateDialog;
+
+  constructor(public readonly payload: ModalDialog<T>) {}
+}
+
+export class DeactivateDialog implements Action {
+  readonly type = LayoutActionTypes.DeactivateDialog;
+}
+
+export type LayoutActions = ActivateDialog<any> | DeactivateDialog;

@@ -1,18 +1,31 @@
-import { NgModule } from '@angular/core';
-import { Routes, RouterModule } from '@angular/router';
-import {MinesweeperComponent} from '../minesweeper/minesweeper.component';
+import {InjectionToken, NgModule} from '@angular/core';
+import {Routes, RouterModule, CanActivate} from '@angular/router';
 import {PageContainerComponent} from './page-container/page-container.component';
+import {getQueryParamGuardProvider} from '../../shared/guards/get-query-param-guard-provider.function';
+import {getOnEntryQueryParamGuardProvider} from '../../shared/guards/get-on-entry-query-param-guard-provider.function';
+import {CatalogLoaderResolver} from './guards/catalog-loader.resolver';
+
+const idRequiredGuard: InjectionToken<CanActivate> =
+  new InjectionToken<CanActivate>('IdRequiredGuard<id>');
 
 const routes: Routes = [
   {
-    path: 'chorus-page',
+    path: '',
     pathMatch: 'full',
+    canActivate: [idRequiredGuard],
+    resolve: {
+      catalogPreload: CatalogLoaderResolver
+    },
     component: PageContainerComponent
   }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
+  providers: [
+    getOnEntryQueryParamGuardProvider(idRequiredGuard, 'id'),
+    CatalogLoaderResolver
+  ],
   exports: [RouterModule]
 })
 export class ChorusPageRoutingModule { }

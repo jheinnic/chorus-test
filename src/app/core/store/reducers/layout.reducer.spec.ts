@@ -1,13 +1,13 @@
-import { LayoutSubFeature as fromLayout } from './layout.reducer';
+import { reducer, initialState } from './layout.reducer';
 
 describe('Layout Reducer', () => {
-  describe('unknown action', () => {
-    it('should return the initial state', () => {
+  describe('an unknown action', () => {
+    it('should return the previous state', () => {
       const action = {} as any;
 
-      const result = fromLayout.reducer(fromLayout.initialState, action);
+      const result = reducer(initialState, action);
 
-      expect(result).toBe(fromLayout.initialState);
+      expect(result).toBe(initialState);
     });
   });
 });

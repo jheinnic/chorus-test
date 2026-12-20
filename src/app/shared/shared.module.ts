@@ -6,8 +6,9 @@ import {PortalModule} from '@angular/cdk/portal';
 import {FlexLayoutModule} from '@angular/flex-layout';
 import {
   MatButtonModule,
-  MatCardModule,
   MatGridListModule,
+  MatDialogModule,
+  MatCardModule,
   MatIconModule,
   MatListModule,
   MatMenuModule,
@@ -17,51 +18,41 @@ import {LayoutModule} from '@angular/cdk/layout';
 
 // import {ColorPickerModule} from 'ngx-color-picker';
 
-import {SiegeDashboardComponent} from './siege-dashboard/siege-dashboard.component';
-import {NavbarTemplateDirective} from './navbar/navbar-template.directive';
-import {NavbarComponent} from './navbar/navbar.component';
-
-// Consider whether NavbarComponent could migrate to CoreModule, leaving NavbarTemplateDirective behind as its public-facing API.
 @NgModule({
   imports: [
     CommonModule,
+    FlexLayoutModule,
     ReactiveFormsModule,
     FormsModule,
     RouterModule,
     LayoutModule,
-    FlexLayoutModule,
     PortalModule,
     MatButtonModule,
-    MatIconModule,
-    MatListModule,
+    MatDialogModule,
     MatGridListModule,
     MatCardModule,
+    MatIconModule,
+    MatListModule,
     MatMenuModule,
     MatTabsModule,
     // ColorPickerModule
   ],
-  declarations: [
-    SiegeDashboardComponent,
-    NavbarComponent,
-    NavbarTemplateDirective
-  ],
+  declarations: [ ],
   exports: [
     CommonModule,
+    FlexLayoutModule,
     ReactiveFormsModule,
     FormsModule,
     LayoutModule,
-    FlexLayoutModule,
     PortalModule,
     MatButtonModule,
-    MatIconModule,
-    MatListModule,
+    MatDialogModule,
     MatGridListModule,
     MatCardModule,
+    MatIconModule,
+    MatListModule,
     MatMenuModule,
     MatTabsModule,
-    SiegeDashboardComponent,
-    NavbarTemplateDirective,
-    NavbarComponent
   ]
 })
 export class SharedModule {

@@ -1,10 +1,13 @@
-import {Injectable} from '@angular/core';
+import { Injectable } from '@angular/core';
 import {Actions} from '@ngrx/effects';
-import {LayoutActions} from '../actions';
-
+// import { Actions, Effect, ofType } from '@ngrx/effects';
+// import { LayoutActionTypes } from '../actions/layout.actions';
 
 @Injectable()
-export class LayoutEffects
-{
-  constructor(_actions$: Actions<LayoutActions.Actions>) { }
+export class LayoutEffects {
+
+  // @Effect()
+  // loadLayouts$ = this.actions$.pipe(ofType(LayoutActionTypes.LoadLayouts));
+
+  constructor(private actions$: Actions) {}
 }

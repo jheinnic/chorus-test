@@ -1,5 +1,4 @@
 /* You can add global styles to this file, and also import other style files */
-
 // Custom Theming for Angular Material
 // For more information: https://material.angular.io/guide/theming
 @import '~@angular/material/theming';
@@ -12,27 +11,52 @@
 // Define the palettes for your theme using the Material Design palettes available in palette.scss
 // (imported above). For each palette, you can optionally specify a default, lighter, and darker
 // hue. Available color palettes: https://material.io/design/color/
-$chorustest-primary: mat-palette($mat-indigo);
-$chorustest-accent: mat-palette($mat-pink, A200, A100, A400);
+$chorus-test-primary: mat-palette($mat-indigo);
+$chorus-test-accent: mat-palette($mat-pink, A200, A100, A400);
 
 // The warn palette is optional (defaults to red).
-$chorustest-warn: mat-palette($mat-red);
+$chorus-test-warn: mat-palette($mat-red);
 
 // Create the theme object (a Sass map containing all of the palettes).
-$chorustest-theme: mat-light-theme($chorustest-primary, $chorustest-accent, $chorustest-warn);
+$chorus-test-theme: mat-light-theme($chorus-test-primary, $chorus-test-accent, $chorus-test-warn);
 
 // Include theme styles for core and each component used in your app.
 // Alternatively, you can import and @include the theme mixins for each component
 // that you are using.
-@include angular-material-theme($chorustest-theme);
+@include angular-material-theme($chorus-test-theme);
 
+@font-face {
+  font-family: "San Francisco";
+  font-weight: 400;
+  src: url("https://applesocial.s3.amazonaws.com/assets/styles/fonts/sanfrancisco/sanfranciscodisplay-regular-webfont.woff");
+}
 
 // Plus imports for other components in your app.
 html, body {
-  height: 100%;
+  //height: 100vh;
+  //overflow: hidden;
+}
+
+//div {
+//  overflow: auto;
+//}
+
+cai-root {
+  flex: 1 1 100%;
+  display: flex;
+  overflow: auto;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  align-self: stretch;
+  //height: 100%;
+  //width: 100%;
+  margin: 0;
 }
 
 body {
-  margin: 0px;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
+  //color: #333333;
+  //background-color: rgba(238, 110, 255, 0.10);
+  background-color: rgba(247, 242, 227, 0.1);
+  font-family: "San Francisco", Roboto, "Helvetica Neue", sans-serif;
 }
